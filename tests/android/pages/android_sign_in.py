@@ -3,6 +3,7 @@ Sign In Page Module
 """
 
 from appium.webdriver.common.appiumby import AppiumBy
+from selenium.webdriver.common.by import By
 
 from framework.element import Element
 from tests.android.pages.android_base_page import AndroidBasePage
@@ -92,6 +93,31 @@ class AndroidSignIn(AndroidBasePage):
             AppiumBy.ANDROID_UIAUTOMATOR,
             'new UiSelector().resourceId("txt_email_placeholder")',
         )
+
+        self._back_button = Element(AppiumBy.XPATH,
+                                    '//android.view.View[@resource-id="ib_back"]/android.widget.Button')
+        self._continue_with_social_signin = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                    'new UiSelector().resourceId("txt_social_continue_with")')
+        self._or_sign_in_with_email = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                              'new UiSelector().resourceId("txt_sign_in_with_email")')
+        self._email_placeholder_txt = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                              'new UiSelector().resourceId("txt_email_placeholder")')
+        self._password_placeholder_txt = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                 'new UiSelector().resourceId("txt_password_placeholder")')
+        self._forgot_password_description = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                    'new UiSelector().resourceId("txt_forgot_password_description")')
+        self._invalid_error_in_forgot_password_screen = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                                'new UiSelector().text("Invalid email")')
+        self._check_email_description_text = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                     'new UiSelector().text("We have sent a password recover instructions to your email testcpone@gmail.com")')
+        self._invalid_credentials = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                            'new UiSelector().text("Invalid credentials")')
+        self._honor_code = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                   'new UiSelector().resourceId("txt_honor_code")')
+
+        self._microsoft_email_field = Element(By.ID, "i0116")
+        self._microsoft_password_field = Element(By.ID, "i0118")
+        self._microsoft_signin = Element(By.ID, "idSIButton9")
 
     @property
     def signin_title(self) -> "Element":
@@ -292,3 +318,63 @@ class AndroidSignIn(AndroidBasePage):
         """
 
         return self._forgot_password_email_placeholder
+
+    @property
+    def back_button(self) -> Element:
+        """Navigate back to landing screen"""
+        return self._back_button
+
+    @property
+    def continue_with_social_signin(self) -> Element:
+        """Continue with social signin label"""
+        return  self._continue_with_social_signin
+
+    @property
+    def or_sign_in_with_email(self) -> Element:
+        """Sign in with email label"""
+        return self._or_sign_in_with_email
+
+    @property
+    def email_placeholder_txt(self) -> Element:
+        """Email input field placeholder text"""
+        return self._email_placeholder_txt
+
+    @property
+    def password_placeholder_txt(self) -> Element:
+        """Password input field placeholder text"""
+        return self._password_placeholder_txt
+
+    @property
+    def sign_in_forgot_password_button(self) -> Element:
+        """Forgot password button"""
+        return self._sign_in_forgot_password_button
+
+    @property
+    def forgot_password_description(self) -> Element:
+        """Forgot password description"""
+        return self._forgot_password_description
+
+    @property
+    def invalid_error_in_forgot_password_screen(self) -> Element:
+        """Invalid error message in forgot password screen"""
+        return self._invalid_error_in_forgot_password_screen
+
+    @property
+    def check_email_title_text(self) -> Element:
+        """Check email title label"""
+        return self._check_email_title_text
+
+    @property
+    def check_email_description_text(self) -> Element:
+        """Check email description """
+        return self._check_email_description_text
+
+    @property
+    def honor_code(self) -> Element:
+        """Signin honor code text"""
+        return self._honor_code
+
+    @property
+    def invalid_credentials(self) -> Element:
+        """Invalid credentials toast"""
+        return self._invalid_credentials
