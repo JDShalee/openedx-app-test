@@ -179,6 +179,7 @@ class TestAccountSignInWithEmailAndPassword:
         with allure.step("verify eye icon on password field is enabled"):
             expect(android_sign_in.show_password_eye_icon).to_be_enabled()
 
+
     def test_account_signin_with_email_and_password(self,set_capabilities, setup_logging):
         """
         Verify sign in flow with email and password
