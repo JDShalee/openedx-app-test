@@ -58,7 +58,6 @@ class TestAndroidForgotPassword:
             android_sign_in.back_button.click()
             expect(android_sign_in.signin_title, "Sign in").to_have(values.SIGN_IN_TEXT)
 
-
         with allure.step("Verify the error message with blank email field"):
             android_sign_in.forgot_password_button.click()
             android_sign_in.forgot_password_reset_button.click()
