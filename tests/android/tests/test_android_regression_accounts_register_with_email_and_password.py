@@ -212,6 +212,7 @@ class TestAndroidRegister:
                 time.sleep(4)
                 expect(android_register.validate_error(field_to_clear)).to_have(expected_error)
 
+
     def test_account_registration_fields_error(self,set_capabilities, setup_logging):
         Element.set_driver(set_capabilities)
         Element.set_logger(setup_logging)
