@@ -147,4 +147,3 @@ class AndroidMainDashboard(AndroidBasePage):
     def view_all_course_link(self):
         """View all courses screen"""
         return self._view_all_course_link
-
