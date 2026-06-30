@@ -14,6 +14,8 @@ from tests.common import values
 from tests.common.enums.attributes import ElementAttribute
 
 
+
+
 @allure.epic("Course Dashboard")
 @allure.feature("Home Tab")
 @allure.suite("ANDROID SMOKE")
