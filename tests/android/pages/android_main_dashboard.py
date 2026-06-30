@@ -33,6 +33,25 @@ class AndroidMainDashboard(AndroidBasePage):
         self._switcher_label_program = Element(
             AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().text("Programs")'
         )
+        self._learn_icon = Element(AppiumBy.XPATH,
+                                   '(//android.widget.ImageView[@resource-id="org.edx.mobile:id/navigation_bar_item_icon_view"])[1]')
+        self._discover_icon = Element(AppiumBy.XPATH,
+                                      '(//android.widget.ImageView[@resource-id="org.edx.mobile:id/navigation_bar_item_icon_view"])[2]')
+        self._profile_icon = Element(AppiumBy.XPATH,
+                                     '(//android.widget.ImageView[@resource-id="org.edx.mobile:id/navigation_bar_item_icon_view"])[3]')
+        self._learn_text = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                   'new UiSelector().resourceId("org.edx.mobile:id/navigation_bar_item_large_label_view")')
+        self._discover_text = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                      'new UiSelector().text("Discover")')
+        self._profile_text = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                     'new UiSelector().text("Profile")')
+        self._learn_title = Element(AppiumBy.XPATH,
+                                    '(//android.widget.TextView[@text="Learn"])[1]')
+        self._primary_course = Element(AppiumBy.XPATH,
+                                       '//android.widget.ScrollView/android.view.View[1]/android.view.View')
+        self._view_all_course_link= Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                            'new UiSelector().textContains("View All My Courses ")')
+
 
     @property
     def discover_tab(self) -> Element:
@@ -83,3 +102,49 @@ class AndroidMainDashboard(AndroidBasePage):
         """
 
         return self._switcher_label_program
+
+    @property
+    def learn_icon(self) -> Element:
+        """Gets learn icon"""
+        return self._learn_icon
+
+    @property
+    def discover_icon(self) -> Element:
+        """Get Discover icon"""
+        return self._discover_icon
+
+    @property
+    def profile_icon(self) -> Element:
+        """Get Profile icon"""
+        return self._profile_icon
+
+    @property
+    def learn_text(self) -> Element:
+        """Get learn text"""
+        return self._learn_text
+
+    @property
+    def discover_text(self) -> Element:
+        """Get Discover text"""
+        return  self._discover_text
+
+    @property
+    def profile_text(self) -> Element:
+        """Get Profile text"""
+        return self._profile_text
+
+    @property
+    def learn_title(self) -> Element:
+        """Get learn title"""
+        return self._learn_title
+
+    @property
+    def primary_course(self) -> Element:
+        """Open primary course"""
+        return self._primary_course
+
+    @property
+    def view_all_course_link(self):
+        """View all courses screen"""
+        return self._view_all_course_link
+
