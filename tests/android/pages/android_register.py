@@ -173,6 +173,7 @@ class AndroidRegister(AndroidBasePage):
         self._country_title = Element(AppiumBy.ANDROID_UIAUTOMATOR,
                                       'new UiSelector().resourceId("txt_us_title")')
 
+
     @property
     def gender_male_option(self) -> Element:
         """Get gender male option"""
