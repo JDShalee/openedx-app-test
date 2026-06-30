@@ -164,3 +164,4 @@ class TestAndroidMainDashboard:
             assert course_dashboard_page.expired_courses.click()
             expect(course_dashboard_page.empty_state_title).to_have("No Expired Courses")
             assert course_dashboard_page.back_navigation_button.click()
+            expect(main_dashboard_page.learn_tab).to_exist()
