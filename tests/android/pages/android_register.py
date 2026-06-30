@@ -1,11 +1,13 @@
 """
 Register Page Module
 """
-
 from appium.webdriver.common.appiumby import AppiumBy
 
 from framework.element import Element
 from tests.android.pages.android_base_page import AndroidBasePage
+from tests.common import values
+from tests.common.enums.general_enums import CountryAbbreviation, ScrollDirections
+from tests.common.globals import Globals
 
 
 class AndroidRegister(AndroidBasePage):
@@ -141,6 +143,35 @@ class AndroidRegister(AndroidBasePage):
         self._gender_male_option = Element(AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("txt_m_title")')
         self._gender_female_option = Element(AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("txt_f_title")')
         self._gender_other_option = Element(AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().resourceId("txt_o_title")')
+
+        self._back_button = Element(AppiumBy.XPATH,
+                                    '//android.view.View[@resource-id="ib_back"]/android.widget.Button')
+        self._continue_with_options = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                              'new UiSelector().resourceId("txt_social_continue_with")')
+        self._or_register_with = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                         'new UiSelector().resourceId("txt_register_below")')
+        self._register_hide_optional_field = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                     'new UiSelector().text("Hide optional fields")')
+        self._doctorate_level_education = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                  'new UiSelector().resourceId("txt_p_title")')
+        self._masters_level_education = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                'new UiSelector().resourceId("txt_m_title")')
+        self._associate_degree = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                         'new UiSelector().resourceId("txt_a_title")')
+        self._secondary_or_high_school = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                 'new UiSelector().resourceId("txt_hs_title")')
+        self._junior_or_middle_school = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                                'new UiSelector().resourceId("txt_jhs_title")')
+        self._no_formal_education = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                            'new UiSelector().resourceId("txt_none_title")')
+        self._other_education = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                        'new UiSelector().resourceId("txt_other_title")')
+        self._close_tab = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                  'new UiSelector().description("Close sheet")')
+        self._cross_icon = Element(AppiumBy.XPATH,
+                                   '//android.widget.Button')
+        self._country_title = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+                                      'new UiSelector().resourceId("txt_us_title")')
 
     @property
     def gender_male_option(self) -> Element:
@@ -364,3 +395,117 @@ class AndroidRegister(AndroidBasePage):
         """registration honor text"""
 
         return self._honor_policy_text
+
+    @property
+    def back_button(self) -> Element:
+        """back button to navigate landing screen"""
+        return self._back_button
+
+    @property
+    def continue_with_options(self) -> Element:
+        """Continue with social label text"""
+        return self._continue_with_options
+
+    @property
+    def or_register_with_option(self) -> Element:
+        """Register with label"""
+        return self._or_register_with
+
+    @property
+    def hide_optional_field(self) -> Element:
+        """Hide optional field text"""
+        return self._register_hide_optional_field
+
+    @property
+    def register_level_of_education_placeholder(self) -> Element:
+        """Level of Education placeholder"""
+        return self._register_education_level_placeholder
+
+    @property
+    def doctorate_level_education(self) -> Element:
+        """ Doctorate option """
+        return self._doctorate_level_education
+
+    @property
+    def masters_level_education(self) -> Element:
+        """ Master level option """
+        return self._masters_level_education
+
+    @property
+    def associate_degree(self) -> Element:
+        """ Associate degree option """
+        return self._associate_degree
+
+    @property
+    def secondary_or_high_school(self) -> Element:
+        """ Secondary or High school """
+        return self._secondary_or_high_school
+
+    @property
+    def junior_or_middle_school(self) -> Element:
+        """ Junior or middle school option """
+        return self._junior_or_middle_school
+
+    @property
+    def no_formal_education(self) -> Element:
+        """No formal education option"""
+        return self._no_formal_education
+
+    @property
+    def other_education(self) -> Element:
+        """Other education option"""
+        return self._other_education
+
+    @property
+    def close_sheet(self) -> Element:
+        """Close the option dropdwon"""
+        return self._close_tab
+
+    @property
+    def cross_tab(self) -> Element:
+        """cross the icon"""
+        return self._cross_icon
+
+    @property
+    def country_title(self) -> Element:
+        """Country title"""
+        return self._country_title
+
+    def fill_fields_except(self, exclude_field: str, name=None, username=None, email=None, password=None):
+
+        field_map = {
+            "name": self.name_text_field,
+            "username": self.username_text_field,
+            "email": self.email_text_field,
+            "password": self.password_text_field,
+        }
+
+        for field, element in field_map.items():
+            if field == exclude_field:
+                element.clear_and_type("")
+            else:
+                value = locals().get(field)
+                if value:
+                    element.clear_and_type(value)
+                    if field == "password":
+                        Element.swipe_vertical_full_page(ScrollDirections.DOWN)
+
+    def select_country(self, country=values.REGISTER_COUNTRY):
+        self.country_text_field.click()
+        self.sb_search_field.clear_and_type(country)
+        Globals.get_country_by_resource_id(CountryAbbreviation.US).click()
+
+    def submit(self):
+        self.btn_create_account.scroll_into_view_via_uiautomator()
+        self.btn_create_account.find().click()
+
+    def validate_error(self, field_name):
+        field_map ={
+            "name": self.name_field_description,
+            "username": self.username_field_description,
+            "email": self.email_field_description,
+            "password": self.password_field_description,
+            "country": self.country_field_description
+        }
+
+        return field_map[field_name]
