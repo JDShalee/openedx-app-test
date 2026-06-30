@@ -119,6 +119,7 @@ class AndroidSignIn(AndroidBasePage):
         self._microsoft_password_field = Element(By.ID, "i0118")
         self._microsoft_signin = Element(By.ID, "idSIButton9")
 
+
     @property
     def signin_title(self) -> "Element":
         """Get the sign-in title element.
