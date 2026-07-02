@@ -51,6 +51,14 @@ class AndroidMainDashboard(AndroidBasePage):
                                        '//android.widget.ScrollView/android.view.View[1]/android.view.View')
         self._view_all_course_link= Element(AppiumBy.ANDROID_UIAUTOMATOR,
                                             'new UiSelector().textContains("View All My Courses ")')
+        self._discover_title = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+        'new UiSelector().text("Explore the catalog")')
+        self._profile_title = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+        'new UiSelector().text("Profile").instance(0)')
+        self._course_carousel = Element(AppiumBy.XPATH,
+        '//android.widget.ScrollView/android.view.View[3]')
+        self._view_all_filter_card = Element(AppiumBy.ANDROID_UIAUTOMATOR,
+        'new UiSelector().text("View All")')
 
 
     @property
@@ -147,3 +155,23 @@ class AndroidMainDashboard(AndroidBasePage):
     def view_all_course_link(self):
         """View all courses screen"""
         return self._view_all_course_link
+
+    @property
+    def discover_title(self) -> Element:
+        """Fetch Discover title"""
+        return self._discover_title
+
+    @property
+    def profile_title(self) -> Element:
+        """Fetch Profile title"""
+        return self._profile_title
+
+    @property
+    def course_carousel(self) -> Element:
+        """Return course bar"""
+        return  self._course_carousel
+
+    @property
+    def view_all_filter_card(self) -> Element:
+        """View all filter card"""
+        return self._view_all_filter_card
