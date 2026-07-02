@@ -11,6 +11,7 @@ from framework.element import Element
 from tests.android.pages.android_main_dashboard import AndroidMainDashboard
 from tests.android.pages.android_course_dashboard import AndroidCourseDashboard
 from tests.common import values
+from tests.common.enums import ScrollDirections
 from tests.common.enums.attributes import ElementAttribute
 from tests.conftest import SessionData
 
@@ -41,29 +42,54 @@ class TestAndroidMainDashboard:
         main_dashboard_page = AndroidMainDashboard()
         course_dashboard_page = AndroidCourseDashboard()
 
-        with allure.step("Verify the screen title matches the selected tab by changing to each tabs "):
-            learn_tab = main_dashboard_page.learn_tab
-            expect(learn_tab).to_have(values.MAIN_DASHBOARD_LEARN_TAB, ElementAttribute.CONTENT_DESC)
-            expect(learn_tab).to_be_selected()
+        with allure.step("Verify the screen title matches the selected tab by changing to each tab"):
+            tabs_config = [
+                {
+                    "name": "Learn",
+                    "element": main_dashboard_page.learn_tab,
+                    "tab_desc": values.MAIN_DASHBOARD_LEARN_TAB,
+                    "title_element": main_dashboard_page.learn_title,
+                    "title_desc": values.MAIN_DASHBOARD_LEARN_TAB
+                },
+                {
+                    "name": "Discover",
+                    "element": main_dashboard_page.discover_tab,
+                    "tab_desc": values.DISCOVER_SCREEN_HEADING,
+                    "title_element": main_dashboard_page.discover_title,
+                    "title_desc": values.DISCOVERY_SCREEN_TITLE
+                },
+                {
+                    "name": "Profile",
+                    "element": main_dashboard_page.profile_tab,
+                    "tab_desc": values.MAIN_DASHBOARD_PROFILE_TAB,
+                    "title_element": main_dashboard_page.profile_title,
+                    "title_desc": values.MAIN_DASHBOARD_PROFILE_TAB
+                }
+            ]
 
-            discover_tab = main_dashboard_page.discover_tab
-            expect(discover_tab).not_.to_be_selected()
-            assert discover_tab.click()
-            expect(discover_tab).to_have(values.DISCOVER_SCREEN_HEADING, ElementAttribute.CONTENT_DESC)
-            expect(discover_tab).to_be_selected()
+        for index, current_tab in enumerate(tabs_config):
+            with allure.step(f"Navigate to and verify tab: {current_tab['name']}"):
 
-            profile_tab = main_dashboard_page.profile_tab
-            expect(profile_tab).not_.to_be_selected()
-            assert profile_tab.click()
-            expect(profile_tab).to_have(values.MAIN_DASHBOARD_PROFILE_TAB, ElementAttribute.CONTENT_DESC)
-            expect(profile_tab).to_be_selected()
-            assert main_dashboard_page.learn_tab.click()
-            expect(main_dashboard_page.learn_title, "Learn").to_have(values.MAIN_DASHBOARD_LEARN_TAB)
+                # Verify this tab is NOT selected before clicking (skipping the first tab 'Learn' since it's open by default)
+                if index > 0:
+                    expect(current_tab["element"]).not_.to_be_selected()
+
+                # Perform the click navigation (safely without wrapping in an assert)
+                current_tab["element"].click()
+
+                # Assertions for active state and title match
+                expect(current_tab["element"]).to_be_selected()
+                expect(current_tab["element"]).to_have(current_tab["tab_desc"], ElementAttribute.CONTENT_DESC)
+                expect(current_tab["title_element"]).to_have(current_tab["title_desc"], ElementAttribute.TEXT)
+
+        with allure.step("Return to Learn tab"):
+            tabs_config[0]["element"].click()
+            expect(tabs_config[0]["title_element"], "Learn").to_have(values.MAIN_DASHBOARD_LEARN_TAB)
 
         with allure.step("Change the orientation to Landscape and then to Portrait"):
             SessionData.driver.orientation = "Landscape"
             expect(main_dashboard_page.learn_title, "Learn").to_have(values.MAIN_DASHBOARD_LEARN_TAB)
-            expect(learn_tab).to_be_selected()
+            expect(main_dashboard_page.learn_tab).to_be_selected()
             SessionData.driver.orientation = "Portrait"
 
         with allure.step("Verify the icons of each tab"):
@@ -163,5 +189,10 @@ class TestAndroidMainDashboard:
             assert course_dashboard_page.expired_courses.exists()
             assert course_dashboard_page.expired_courses.click()
             expect(course_dashboard_page.empty_state_title).to_have("No Expired Courses")
-            assert course_dashboard_page.back_navigation_button.click()
+            course_dashboard_page.back_navigation_button.click()
             expect(main_dashboard_page.learn_tab).to_exist()
+
+        with allure.step("Validation of view all course through courses"):
+            main_dashboard_page.course_carousel.swipe_horizontal_on_element(direction=ScrollDirections.LEFT, swipe_percent=0.8)
+            main_dashboard_page.view_all_filter_card.click()
+            course_dashboard_page.back_navigation_button.click()
